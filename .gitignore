@@ -1,0 +1,12 @@
+# Terraform provider binaries
+.terraform/
+
+# State files
+*.tfstate
+*.tfstate.backup
+
+# Lock file override
+.terraform.override.tf
+
+# Sensitive variable files
+*.tfvars
