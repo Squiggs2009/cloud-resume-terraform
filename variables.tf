@@ -15,3 +15,15 @@ variable "environment" {
     type        = string
     default     = "production"
 }
+
+variable "domain_name" {
+    description = "Primary domain name for the resume website"
+    type        = string
+    default     = "resume.nodelync.cloud"
+}
+
+variable "hosted_zone_id" {
+    description  = "Route 53 hosted zone ID for nodelync.cloud"
+    type         = string
+    default      = "Z02678192ZMT1TWNEJU87"
+}
