@@ -1,9 +1,9 @@
 resource "aws_s3_bucket" "website" {
-    bucket = "nodelync-resume-tf"
+    bucket = var.bucket_name
 
     tags = {
-        Project     = "cloud_resume"
-        Environment = "production"
+        Project     = var.project_name
+        Environment = var.environment
         ManagedBy   = "terraform"
     }
 }
