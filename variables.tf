@@ -27,3 +27,8 @@ variable "hosted_zone_id" {
     type         = string
     default      = "Z02678192ZMT1TWNEJU87"
 }
+variable "cf_alias" {
+    description = "Temporary Cloudfront alias for Terraform distribution"
+    type        = string
+    default     = "resume2.nodelync.cloud"
+}
