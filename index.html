@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrique Zuniga — Cloud & Infrastructure Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #0f1117;
+            --surface: #181c27;
+            --border: #272d42;
+            --accent: #4f8ef7;
+            --accent2: #7c3aed;
+            --accent-glow: rgba(79,142,247,0.15);
+            --text: #e8eaf0;
+            --text-muted: #8b92a8;
+            --text-dim: #555e78;
+            --green: #22c55e;
+            --tag-bg: #1a2040;
+            --tag-border: #2a3560;
+        }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.65; min-height: 100vh; }
+        .page { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+
+        /* Header */
+        .header { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 24px; margin-bottom: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+        .name { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem,5vw,2.8rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: #fff; margin-bottom: 6px; }
+        .name span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .title { font-size: 1rem; font-weight: 500; color: var(--text-muted); margin-bottom: 20px; }
+        .contact-row { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.82rem; }
+        .contact-row a { color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color 0.2s; }
+        .contact-row a:hover { color: var(--accent); }
+        .contact-row .dot { color: var(--text-dim); font-size: 0.6rem; }
+
+        /* Counter */
+        .counter-badge { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; text-align: center; min-width: 110px; flex-shrink: 0; }
+        .counter-badge .count-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--accent); line-height: 1; display: block; }
+        .counter-badge .count-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; display: block; }
+        .counter-badge .count-sub { font-size: 0.65rem; color: var(--text-dim); margin-top: 2px; display: block; }
+
+        /* Summary */
+        .summary { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 20px 24px; margin-bottom: 40px; color: var(--text-muted); font-size: 0.93rem; line-height: 1.7; }
+
+        /* Section */
+        .section { margin-bottom: 40px; }
+        .section-label { font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+        /* Job */
+        .job { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin-bottom: 12px; transition: border-color 0.2s; }
+        .job:hover { border-color: var(--accent); }
+        .job-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+        .job-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: #fff; }
+        .job-company { font-size: 0.83rem; color: var(--accent); margin-top: 2px; }
+        .job-meta { text-align: right; flex-shrink: 0; }
+        .job-dates { font-size: 0.78rem; color: var(--text-dim); }
+        .job-location { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
+        .job ul { list-style: none; padding: 0; }
+        .job ul li { font-size: 0.87rem; color: var(--text-muted); padding: 4px 0 4px 16px; position: relative; line-height: 1.55; }
+        .job ul li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+
+        /* Skills */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 12px; }
+        .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+        .skill-group-name { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 8px; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag { background: var(--tag-bg); border: 1px solid var(--tag-border); border-radius: 4px; padding: 2px 8px; font-size: 0.75rem; color: var(--text-muted); }
+
+        /* Certs */
+        .cert-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px,1fr)); gap: 12px; }
+        .cert { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
+        .cert-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+        .cert-icon.azure { background: rgba(0,120,212,0.15); }
+        .cert-icon.aws { background: rgba(255,153,0,0.15); }
+        .cert-name { font-size: 0.87rem; font-weight: 500; color: var(--text); }
+        .cert-meta { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
+        .cert-status { margin-left: auto; font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 20px; flex-shrink: 0; }
+        .cert-status.active { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+        .cert-status.progress { background: rgba(79,142,247,0.1); color: var(--accent); border: 1px solid rgba(79,142,247,0.2); }
+
+        /* Projects */
+        .project { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin-bottom: 12px; }
+        .project-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+        .project-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: #fff; }
+        .project-link { font-size: 0.75rem; color: var(--accent); text-decoration: none; border: 1px solid var(--border); padding: 3px 10px; border-radius: 4px; transition: border-color 0.2s, background 0.2s; }
+        .project-link:hover { border-color: var(--accent); background: var(--accent-glow); }
+        .project ul { list-style: none; padding: 0; }
+        .project ul li { font-size: 0.87rem; color: var(--text-muted); padding: 3px 0 3px 16px; position: relative; }
+        .project ul li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+
+        /* Education */
+        .edu { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .edu-degree { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+        .edu-school { font-size: 0.82rem; color: var(--accent); margin-top: 2px; }
+        .edu-year { font-size: 0.78rem; color: var(--text-dim); }
+
+        /* Footer */
+        .footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .footer-note { font-size: 0.75rem; color: var(--text-dim); }
+        .footer-stack { display: flex; gap: 8px; flex-wrap: wrap; }
+        .stack-tag { font-size: 0.68rem; color: var(--text-dim); border: 1px solid var(--border); padding: 2px 7px; border-radius: 4px; }
+
+        @media (max-width: 600px) {
+            .header { grid-template-columns: 1fr; }
+            .counter-badge { width: 100%; }
+            .job-header { flex-direction: column; gap: 4px; }
+            .job-meta { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <header class="header">
+        <div class="header-left">
+            <h1 class="name">Enrique <span>Zuniga</span></h1>
+            <p class="title">Cloud & Infrastructure Engineer &nbsp;·&nbsp; Houston, TX</p>
+            <div class="contact-row">
+                <a href="mailto:enrique.zuni@nodelync.cloud">enrique.zuni@nodelync.cloud</a>
+                <span class="dot">●</span>
+                <a href="tel:3466445324">(346) 644-5324</a>
+                <span class="dot">●</span>
+                <a href="https://linkedin.com/in/enrique-zuniga-21b54a378" target="_blank" rel="noopener">LinkedIn</a>
+                <span class="dot">●</span>
+                <a href="https://github.com/Squiggs2009/cloud-resume-challenge" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+        <div class="counter-badge">
+            <span class="count-num" id="counter">--</span>
+            <span class="count-label">Visitors</span>
+            <span class="count-sub">live counter</span>
+        </div>
+    </header>
+
+    <div class="summary">
+        Infrastructure and Cloud Engineer with 8 years of hands-on experience spanning enterprise server environments, cloud platforms, and IT operations across energy, healthcare, and financial sectors. Holds an active Microsoft Azure Administrator (AZ-104) certification and currently pursuing AWS SAA-C03. Founder of Nodelync, a cloud consulting and web development practice serving small business clients. Comfortable operating across the full infrastructure stack from physical servers to serverless architecture, now focused on cloud engineering roles where automation, reliability, and security matter.
+    </div>
+
+    <section class="section">
+        <div class="section-label">Certifications</div>
+        <div class="cert-row">
+            <div class="cert">
+                <div class="cert-icon azure">☁️</div>
+                <div>
+                    <div class="cert-name">Microsoft Azure Administrator</div>
+                    <div class="cert-meta">AZ-104 &nbsp;·&nbsp; October 2025</div>
+                </div>
+                <span class="cert-status active">Active</span>
+            </div>
+            <div class="cert">
+                <div class="cert-icon aws">⚡</div>
+                <div>
+                    <div class="cert-name">AWS Solutions Architect Associate</div>
+                    <div class="cert-meta">SAA-C03 &nbsp;·&nbsp; In Progress</div>
+                </div>
+                <span class="cert-status progress">In Progress</span>
+            </div>
+            <div class="cert">
+                <div class="cert-icon aws">☁️</div>
+                <div>
+                    <div class="cert-name">AWS Certified Cloud Practitioner</div>
+                    <div class="cert-meta">July 2020</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-label">Technical Skills</div>
+        <div class="skills-grid">
+            <div class="skill-group">
+                <div class="skill-group-name">Cloud & Infrastructure</div>
+                <div class="skill-tags">
+                    <span class="tag">AWS</span><span class="tag">Microsoft Azure</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">Lambda</span><span class="tag">VPC</span><span class="tag">Route 53</span><span class="tag">CloudFront</span><span class="tag">IAM</span><span class="tag">RDS</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <div class="skill-group-name">Automation & IaC</div>
+                <div class="skill-tags">
+                    <span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">PowerShell</span><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">Git</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <div class="skill-group-name">Systems Administration</div>
+                <div class="skill-tags">
+                    <span class="tag">Windows Server</span><span class="tag">Linux</span><span class="tag">Active Directory</span><span class="tag">Entra ID</span><span class="tag">VMware</span><span class="tag">Hyper-V</span><span class="tag">Citrix</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <div class="skill-group-name">Networking</div>
+                <div class="skill-tags">
+                    <span class="tag">TCP/IP</span><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">VPN</span><span class="tag">VLANs</span><span class="tag">Firewalls</span><span class="tag">SSO</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <div class="skill-group-name">Endpoint & Device Mgmt</div>
+                <div class="skill-tags">
+                    <span class="tag">Intune</span><span class="tag">SCCM</span><span class="tag">MDM</span><span class="tag">Patch Management</span><span class="tag">Imaging</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <div class="skill-group-name">Monitoring & ITSM</div>
+                <div class="skill-tags">
+                    <span class="tag">ServiceNow</span><span class="tag">Jira</span><span class="tag">Remedy</span><span class="tag">FreshService</span><span class="tag">Power BI</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-label">Experience</div>
+
+        <div class="job">
+            <div class="job-header">
+                <div><div class="job-title">Founder & Cloud Infrastructure Consultant</div><div class="job-company">Nodelync — Self-Employed</div></div>
+                <div class="job-meta"><div class="job-dates">Feb 2026 – Present</div><div class="job-location">Houston, TX · Remote</div></div>
+            </div>
+            <ul>
+                <li>Founded and operate a freelance cloud consulting and web development practice serving small business clients across DNS configuration, custom domain setup, and professional email environment deployment.</li>
+                <li>Designed and deployed the Cloud Resume Challenge at resume.nodelync.cloud using AWS Lambda, DynamoDB, API Gateway, S3, CloudFront, ACM, and Route 53 as a fully serverless production architecture.</li>
+                <li>Configured SPF, DKIM, and DMARC email authentication records for business clients ensuring proper email deliverability and domain security.</li>
+                <li>Executed full DNS migration from Vercel to Route 53 for nodelync.cloud including preservation of live email records prior to nameserver cutover.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <div><div class="job-title">Infrastructure Engineer</div><div class="job-company">Stolt-Nielsen Limited</div></div>
+                <div class="job-meta"><div class="job-dates">Dec 2023 – Jun 2024</div><div class="job-location">Houston, TX · Hybrid</div></div>
+            </div>
+            <ul>
+                <li>Managed and optimized Windows Server environments with cross-platform Linux integration, ensuring system stability and performance across hybrid infrastructure.</li>
+                <li>Deployed Infrastructure as Code routines using Terraform, improving on-premise deployment efficiency by 25%.</li>
+                <li>Administered corporate MDM and patch management solutions; executed monthly server patching cycles to reduce vulnerability exposure.</li>
+                <li>Implemented security monitoring and alerting across infrastructure and production servers; collaborated with incident response teams to reduce system downtime by 20%.</li>
+                <li>Planned and executed third-party integrations including SSO and API systems across the enterprise environment.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <div><div class="job-title">Senior System Administrator</div><div class="job-company">Select Water Solutions</div></div>
+                <div class="job-meta"><div class="job-dates">Jan 2023 – Dec 2023</div><div class="job-location">Houston, TX · On-site</div></div>
+            </div>
+            <ul>
+                <li>Scaled network traffic infrastructure resulting in a 30% increase in organizational productivity.</li>
+                <li>Automated infrastructure provisioning and monitoring using Terraform and Ansible, reducing manual intervention by 50%.</li>
+                <li>Managed and optimized server hardware; provided strategic recommendations for equipment upgrades across the environment.</li>
+                <li>Implemented consistent hashing caches and state stores, improving data retrieval times by 15%.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <div><div class="job-title">Cloud Support Engineer</div><div class="job-company">Integris</div></div>
+                <div class="job-meta"><div class="job-dates">May 2022 – Dec 2022</div><div class="job-location">Houston, TX · Remote</div></div>
+            </div>
+            <ul>
+                <li>Leveraged Terraform to deploy and manage scalable cloud infrastructure on AWS across production environments.</li>
+                <li>Automated infrastructure provisioning and monitoring pipelines, cutting manual intervention by 50%.</li>
+                <li>Developed and deployed high-availability systems leveraging Clickhouse, Kafka, NATS, and Redis.</li>
+                <li>Conducted performance tuning and optimization initiatives achieving a 20% reduction in system latency.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <div><div class="job-title">Systems Engineer</div><div class="job-company">Houston Methodist</div></div>
+                <div class="job-meta"><div class="job-dates">Jan 2022 – May 2022</div><div class="job-location">Houston, TX · On-site</div></div>
+            </div>
+            <ul>
+                <li>Managed and maintained critical healthcare IT infrastructure including Citrix systems for seamless clinical application access.</li>
+                <li>Provided expert troubleshooting for complex technical issues, minimizing downtime across essential medical systems.</li>
+                <li>Collaborated with clinical staff to implement IT solutions improving patient care and hospital workflow efficiency.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <div><div class="job-title">Desktop Support Engineer</div><div class="job-company">ENGIE</div></div>
+                <div class="job-meta"><div class="job-dates">Sep 2021 – Dec 2021</div><div class="job-location">Houston, TX · On-site</div></div>
+            </div>
+            <ul>
+                <li>Delivered remote desktop support for users across India, Canada, and the United States via Remedy ticketing system.</li>
+                <li>Administered Active Directory including user provisioning, permission management, and file access control.</li>
+                <li>Configured and managed laptop imaging through centralized server using Bomgar remote access tooling.</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <div class="job-header">
+                <div><div class="job-title">System Administrator</div><div class="job-company">Banorte Securities</div></div>
+                <div class="job-meta"><div class="job-dates">Jul 2020 – Feb 2021</div><div class="job-location">Houston, TX · Hybrid</div></div>
+            </div>
+            <ul>
+                <li>Implemented Azure cloud computing services within the compliance department, improving processing efficiency and database structure.</li>
+                <li>Managed network infrastructure, VPN, and traffic routing for hybrid workforce in a regulated financial environment.</li>
+                <li>Scaled on-premise infrastructure and provisioned Hyper-V virtual machines for remote users.</li>
+                <li>Provided support for Bloomberg trading application; resolved network, software, and hardware issues improving department efficiency by 15%.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <section class="section">
+        <div class="section-label">Projects</div>
+
+        <div class="project">
+            <div class="project-header">
+                <div class="project-name">Cloud Resume Challenge — AWS Serverless Architecture</div>
+                <a href="https://github.com/Squiggs2009/cloud-resume-challenge" class="project-link" target="_blank" rel="noopener">GitHub →</a>
+            </div>
+            <ul>
+                <li>Built and deployed this resume as a fully serverless AWS application at resume.nodelync.cloud using S3, CloudFront, ACM, Route 53, API Gateway, Lambda, DynamoDB, and IAM.</li>
+                <li>Implemented Origin Access Control to keep the S3 bucket completely private while serving content through CloudFront via SigV4 signed requests.</li>
+                <li>Wrote a Python Lambda function using DynamoDB atomic ADD operation for the visitor counter, preventing race conditions under concurrent load.</li>
+                <li>Executed full DNS migration from GoDaddy/Vercel to Route 53, including live email record preservation prior to nameserver cutover.</li>
+                <li>Applied IAM least privilege throughout — Lambda execution role scoped to two DynamoDB actions on one specific table ARN.</li>
+            </ul>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <div class="project-name">AWS Serverless Chat Application</div>
+            </div>
+            <ul>
+                <li>Architected and deployed a fully serverless chat application using AWS Lambda, DynamoDB, API Gateway, S3, Cognito, and CloudFront.</li>
+            </ul>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <div class="project-name">AWS Three-Tier Web Application</div>
+            </div>
+            <ul>
+                <li>Deployed a highly available WordPress application using Amazon EC2, RDS, Route 53, and VPC with multi-tier architecture across availability zones.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <section class="section">
+        <div class="section-label">Education</div>
+        <div class="edu">
+            <div>
+                <div class="edu-degree">Associate of Applied Science — Information Technology & Assurance</div>
+                <div class="edu-school">San Jacinto College</div>
+            </div>
+            <div class="edu-year">Houston, TX</div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-note">Built on AWS · resume.nodelync.cloud</div>
+        <div class="footer-stack">
+            <span class="stack-tag">S3</span>
+            <span class="stack-tag">CloudFront</span>
+            <span class="stack-tag">Lambda</span>
+            <span class="stack-tag">DynamoDB</span>
+            <span class="stack-tag">API Gateway</span>
+            <span class="stack-tag">Route 53</span>
+        </div>
+    </footer>
+
+</div>
+<script>
+    fetch('https://edre6f514i.execute-api.us-east-1.amazonaws.com/count')
+        .then(r => r.json())
+        .then(data => { document.getElementById('counter').textContent = data.count; })
+        .catch(() => { document.getElementById('counter').textContent = '--'; });
+</script>
+</body>
+</html>
